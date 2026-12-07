@@ -1,58 +1,135 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tinta Manga — lector de manga para Android</title>
-  <style>
-    :root { color-scheme: dark; }
-    body { margin: 0 auto; max-width: 680px; padding: 56px 24px; background: #14100b; color: #d8cfc0;
-           font: 16px/1.7 Georgia, 'Times New Roman', serif; text-align: center; }
-    .logo { max-width: 100%; width: 420px; height: auto; }
-    h1 { color: #f0e8d8; font-size: 34px; margin: 12px 0 4px; }
-    .tag { color: #8a7f6a; font-size: 13px; font-family: ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
-    p { text-align: left; }
-    .cta { display: inline-block; margin: 28px 0 8px; padding: 14px 34px; background: #d9492b; color: #fff;
-           text-decoration: none; font-family: ui-monospace, monospace; font-size: 14px; letter-spacing: .1em;
-           text-transform: uppercase; border-radius: 3px; }
-    .cta:hover { background: #c03e22; }
-    .hint { color: #8a7f6a; font-size: 13px; }
-    ol { text-align: left; color: #b5aa95; }
-    footer { margin-top: 48px; font-size: 13px; color: #8a7f6a; }
-    footer a { color: #d9492b; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinta Manga: manga, manhwa y manhua en español</title>
+<meta name="description" content="Lee manga, manhwa y manhua en español en una sola app. Busca en varias fuentes a la vez, lee en vertical o página a página y retoma donde quedaste. En App Store y Google Play.">
+<meta name="theme-color" content="#14100b">
+<link rel="canonical" href="https://gabolunn.github.io/tinta-manga-web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tinta Manga: manga, manhwa y manhua en español">
+<meta property="og:description" content="Tu manga, manhwa y manhua en una sola app. En App Store y Google Play.">
+<meta property="og:image" content="https://gabolunn.github.io/tinta-manga-web/img/og.jpg">
+<meta property="og:url" content="https://gabolunn.github.io/tinta-manga-web/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="descargar/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Tinta Manga","operatingSystem":"Android, iOS","applicationCategory":"BookApplication","inLanguage":["es","en","pt"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":["https://apps.apple.com/app/id6820818664","https://play.google.com/store/apps/details?id=com.tintamanga.app"],"image":"https://gabolunn.github.io/tinta-manga-web/descargar/icon.png"}
+</script>
+<style>
+  @font-face { font-family: Mono; src: url(descargar/fragment-mono-400-latin.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: Mincho; font-weight: 800; src: url(descargar/shippori-mincho-800-latin.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: Kanji; font-weight: 800; src: url(descargar/shippori-mincho-800-kanji.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: Zen; src: url(descargar/zen-kaku-gothic-new-400-latin.woff2) format('woff2'); font-display: swap; }
+  :root { color-scheme: dark; --bg: #14100b; --text: #f0e8d8; --muted: #a89d89; --line: #3a3128; --red: #df3a1a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Zen, system-ui, sans-serif; overflow-x: hidden; }
+  main { position: relative; isolation: isolate; max-width: 960px; margin: auto; padding: 18px 24px calc(28px + env(safe-area-inset-bottom)); }
+  .kanji { position: absolute; z-index: -1; right: -40px; top: 34px; font: 800 300px/1 Kanji, serif; color: rgba(223,58,26,.09); pointer-events: none; }
+  .langs { display: flex; justify-content: flex-end; gap: 2px; }
+  .langs button { min-width: 44px; min-height: 40px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font: 12px Mono, monospace; letter-spacing: .12em; cursor: pointer; }
+  .langs button[aria-pressed=true] { color: var(--text); border-color: var(--red); }
+  .hero { max-width: 560px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+  .brand img { width: 64px; height: 64px; border-radius: 15px; }
+  .brand span { font: 13px Mono, monospace; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { margin: 26px 0 12px; font: 800 clamp(34px, 9vw, 52px)/1.08 Mincho, Georgia, serif; text-wrap: balance; }
+  .lead { margin: 0; color: var(--muted); font-size: 17px; }
+  .stores { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 8px; max-width: 420px; }
+  .store { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 18px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font: 13px Mono, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .store b { font-weight: 400; }
+  .store.main { order: -1; background: var(--red); border-color: var(--red); color: #fff; }
+  .price { margin: 0; color: var(--muted); font-size: 13px; }
+  h2 { margin: 48px 0 0; font: 12px Mono, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); max-width: 640px; }
+  li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; margin: 16px -24px 0; padding: 0 24px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 10px; scroll-snap-align: start; }
+  @media (min-width: 720px) { .shots { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); margin: 16px 0 0; padding: 0; overflow: visible; } }
+  @media (max-width: 350px) { .store { padding: 0 14px; font-size: 12px; letter-spacing: .05em; } }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  footer p { margin: 0 0 8px; max-width: 640px; }
+  footer a { display: inline-block; padding: 8px 14px 8px 0; color: var(--text); }
+</style>
 </head>
 <body>
-  <img class="logo" src="logo.png" alt="Tinta Manga">
-  <p class="tag">Lector de manga en español · gratis</p>
+<main>
+  <div class="kanji" aria-hidden="true">墨</div>
+  <nav class="langs" aria-label="Idioma">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </nav>
+  <section class="hero">
+    <div class="brand"><img src="descargar/icon.png" alt=""><span>Tinta Manga</span></div>
+    <h1 data-t="title">Tu manga, manhwa y manhua en una sola app.</h1>
+    <p class="lead" data-t="lead">Busca en varias fuentes a la vez, lee en vertical o página a página y retoma justo donde quedaste.</p>
+    <div class="stores">
+      <a class="store main" id="ios" href="https://apps.apple.com/app/id6820818664"><b data-t="ios">Descargar en App Store</b><span aria-hidden="true">›</span></a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.tintamanga.app"><b data-t="android">Descargar en Google Play</b><span aria-hidden="true">›</span></a>
+    </div>
+    <p class="price" data-t="price">Descarga gratis. Tiene anuncios y Premium opcional.</p>
+  </section>
 
-  <p>Busca manga en varias fuentes, léelo en streaming con lector webtoon o paginado,
-     y lleva el seguimiento de tus series: progreso, capítulos leídos y avisos de
-     capítulos nuevos. Todo se guarda solo en tu dispositivo.</p>
+  <h2 data-t="whatTitle">Qué hace</h2>
+  <ul>
+    <li data-t="f1">Junta los capítulos de varias fuentes en una sola ficha.</li>
+    <li data-t="f2">Recuerda el capítulo y la página donde quedaste, también en otro teléfono si inicias sesión.</li>
+    <li data-t="f3">Lector vertical para manhwa y página a página para manga, con filtro cálido para la noche.</li>
+    <li data-t="f4">Te avisa cuando sale el capítulo nuevo de tu serie. Con Premium, de todas tus series.</li>
+    <li data-t="f5">Comunidad: reseñas, comentarios y clubes de lectura.</li>
+    <li data-t="f6">App en español, inglés y portugués. Para Android y iPhone.</li>
+  </ul>
 
-  <a class="cta" href="https://github.com/Gabolunn/tinta-manga-web/releases/latest">Descargar APK</a>
-  <p class="hint">Android 7.0 o superior</p>
-
-  <ol>
-    <li>Descarga el archivo <code>TintaManga-vX.Y.Z.apk</code> del último release.</li>
-    <li>Ábrelo en tu teléfono y acepta «instalar apps desconocidas» si Android lo pide.</li>
-    <li>Listo: no necesita cuenta ni configuración.</li>
-  </ol>
-
-  <h2 style="color:#e8ddc8;font-size:19px;margin-top:40px;">❤ Apoyar el desarrollo</h2>
-  <p>Tinta Manga es gratis y de desarrollo independiente. Si te
-     gusta y quieres ayudar a mantenerla, invítame un café:</p>
-  <p style="text-align:center">
-    <a class="cta" href="https://ko-fi.com/gabolunn">☕ Apoyar en Ko-fi</a>
-  </p>
+  <h2 data-t="shotsTitle">Así se ve</h2>
+  <div class="shots">
+    <img src="img/captura-01.webp" width="600" height="1067" loading="lazy" alt="Tu manga favorito en español">
+    <img src="img/captura-02.webp" width="600" height="1067" loading="lazy" alt="Manhwa para leer de corrido">
+    <img src="img/captura-03.webp" width="600" height="1067" loading="lazy" alt="Todos los capítulos en un lugar">
+    <img src="img/captura-04.webp" width="600" height="1067" loading="lazy" alt="Capítulos nuevos cada día">
+    <img src="img/captura-05.webp" width="600" height="1067" loading="lazy" alt="Tu biblioteca siempre al día">
+  </div>
 
   <footer>
-    <a href="privacy.html">Política de privacidad</a> ·
-    <a href="terminos.html">Términos</a> ·
-    <a href="eliminar-cuenta.html">Eliminar cuenta</a> ·
-    <a href="mailto:f.agapia1962@gmail.com">Contacto</a>
-    <br><span lang="en">English: <a href="privacy-en.html">Privacy policy</a> ·
-    <a href="terms-en.html">Terms of use</a></span>
+    <p data-t="source">La app no aloja el contenido: lo muestra desde fuentes de terceros. El catálogo cambia según el idioma y el dispositivo.</p>
+    <a id="privacy" data-t="privacy" href="privacy.html">Privacidad</a>
+    <a id="terms" data-t="terms" href="terminos.html">Términos</a>
+    <a id="delete" data-t="delete" href="eliminar-cuenta.html">Eliminar cuenta</a>
+    <a id="removal" data-t="removal" href="retiro-de-contenido.html">Retiro de contenido</a>
+    <a data-t="contact" href="mailto:f.agapia1962@gmail.com">Contacto</a>
+    <a data-t="support" href="https://ko-fi.com/gabolunn">Apoyar en Ko-fi</a>
   </footer>
+</main>
+<script>
+(() => {
+  const T = {
+    es: { title: 'Tu manga, manhwa y manhua en una sola app.', lead: 'Busca en varias fuentes a la vez, lee en vertical o página a página y retoma justo donde quedaste.', ios: 'Descargar en App Store', android: 'Descargar en Google Play', price: 'Descarga gratis. Tiene anuncios y Premium opcional.', whatTitle: 'Qué hace', f1: 'Junta los capítulos de varias fuentes en una sola ficha.', f2: 'Recuerda el capítulo y la página donde quedaste, también en otro teléfono si inicias sesión.', f3: 'Lector vertical para manhwa y página a página para manga, con filtro cálido para la noche.', f4: 'Te avisa cuando sale el capítulo nuevo de tu serie. Con Premium, de todas tus series.', f5: 'Comunidad: reseñas, comentarios y clubes de lectura.', f6: 'App en español, inglés y portugués. Para Android y iPhone.', shotsTitle: 'Así se ve', source: 'La app no aloja el contenido: lo muestra desde fuentes de terceros. El catálogo cambia según el idioma y el dispositivo.', privacy: 'Privacidad', terms: 'Términos', delete: 'Eliminar cuenta', removal: 'Retiro de contenido', contact: 'Contacto', support: 'Apoyar en Ko-fi', pages: ['privacy.html', 'terminos.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
+    pt: { title: 'Seu mangá, manhwa e manhua em um só app.', lead: 'Busque em várias fontes ao mesmo tempo, leia na vertical ou página por página e continue de onde parou.', ios: 'Baixar na App Store', android: 'Baixar no Google Play', price: 'Download grátis. Tem anúncios e Premium opcional.', whatTitle: 'O que faz', f1: 'Junta os capítulos de várias fontes em uma só ficha.', f2: 'Lembra o capítulo e a página em que você parou, também em outro celular se você entrar na sua conta.', f3: 'Leitor vertical para manhwa e página por página para mangá, com filtro quente para a noite.', f4: 'Avisa quando sai o capítulo novo da sua série. Com Premium, de todas as suas séries.', f5: 'Comunidade: resenhas, comentários e clubes de leitura.', f6: 'App em português, espanhol e inglês. Para Android e iPhone.', shotsTitle: 'Veja como é', source: 'O app não hospeda o conteúdo: mostra conteúdo de fontes de terceiros. O catálogo muda conforme o idioma e o aparelho.', privacy: 'Privacidade', terms: 'Termos', delete: 'Excluir conta', removal: 'Remoção de conteúdo', contact: 'Contato', support: 'Apoiar no Ko-fi', pages: ['privacidade-pt.html', 'termos-pt.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
+    en: { title: 'Your manga, manhwa and manhua in one app.', lead: 'Search several sources at once, scroll down or turn the pages, and pick up right where you left off.', ios: 'Download on the App Store', android: 'Get it on Google Play', price: 'Free to download. Has ads and optional Premium.', whatTitle: 'What it does', f1: 'Brings chapters from several sources into one list.', f2: 'Remembers your chapter and page, even on another phone when you sign in.', f3: 'Vertical reader for manhwa, page by page for manga, with a warm filter for night reading.', f4: 'Alerts you when your series gets a new chapter. With Premium, all your series.', f5: 'Community: reviews, comments and reading clubs.', f6: 'App in English, Spanish and Portuguese. For Android and iPhone.', shotsTitle: 'A look inside', source: 'The app hosts no content: it displays content from third-party sources. The catalog varies by language and device.', privacy: 'Privacy', terms: 'Terms', delete: 'Delete account', removal: 'Content removal', contact: 'Contact', support: 'Support on Ko-fi', pages: ['privacy-en.html', 'terms-en.html', 'eliminar-cuenta.html#en', 'retiro-de-contenido.html#en'] }
+  }
+  const query = new URLSearchParams(location.search)
+  // Solo letras, números y guiones: viaja a la tienda como nombre de campaña.
+  const campaign = (query.get('c') || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'home'
+  const wanted = [query.get('lang'), ...(navigator.languages || [navigator.language])]
+    .map((l) => String(l || '').slice(0, 2).toLowerCase()).find((l) => Object.hasOwn(T, l)) || 'es'
+
+  function show(lang) {
+    document.documentElement.lang = lang
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[lang][el.dataset.t] })
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)))
+    document.getElementById('android').href = `https://play.google.com/store/apps/details?${new URLSearchParams({ id: 'com.tintamanga.app', hl: lang, referrer: `utm_source=web&utm_medium=landing&utm_campaign=${campaign}-${lang}` })}`
+    ;['privacy', 'terms', 'delete', 'removal'].forEach((id, i) => { document.getElementById(id).href = T[lang].pages[i] })
+  }
+
+  // El botón de la tienda de este teléfono va primero; el otro sigue visible.
+  const android = /Android/i.test(navigator.userAgent)
+  document.getElementById('ios').classList.toggle('main', !android)
+  document.getElementById('android').classList.toggle('main', android)
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => show(b.dataset.lang)))
+  show(wanted)
+})()
+</script>
 </body>
 </html>
