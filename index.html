@@ -41,6 +41,16 @@
   .store b { font-weight: 400; }
   .store.main { order: -1; background: var(--red); border-color: var(--red); color: #fff; }
   .price { margin: 0; color: var(--muted); font-size: 13px; }
+  .inapp { order: -2; margin: 0 0 4px; padding: 14px 16px; border: 1px solid var(--red); font-size: 14px; line-height: 1.5; }
+  .inapp[hidden] { display: none; }
+  .inapp p { margin: 0 0 8px; font-weight: 700; }
+  .inapp ol { margin: 0; padding-left: 20px; }
+  .inapp p.alt { margin: 8px 0 0; font-weight: 400; color: var(--muted); }
+  .inapp li { padding: 2px 0; border: 0; font-size: 14px; }
+  .inapp .store { margin-top: 12px; min-height: 48px; }
+  .inapp.flash { animation: flash .9s ease-out 2; }
+  @keyframes flash { 50% { background: rgba(223,58,26,.22); } }
+  @media (prefers-reduced-motion: reduce) { .inapp.flash { animation: none; } }
   h2 { margin: 48px 0 0; font: 12px Mono, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
   ul { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); max-width: 640px; }
   li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -67,6 +77,16 @@
     <h1 data-t="title">Tu manga, manhwa y manhua en una sola app.</h1>
     <p class="lead" data-t="lead">Busca en varias fuentes a la vez, lee en vertical o página a página y retoma justo donde quedaste.</p>
     <div class="stores">
+      <div class="inapp" id="inapp" hidden>
+        <p id="inapp-title">El navegador de TikTok no deja abrir la App Store.</p>
+        <ol>
+          <li data-t="inapp1">Toca ⋯ arriba a la derecha.</li>
+          <li data-t="inapp2">Elige «Abrir en el navegador».</li>
+          <li data-t="inapp3">Ahí toca «Descargar en App Store».</li>
+        </ol>
+        <p class="alt" data-t="inapp4">O mantén presionado el botón rojo y elige «Abrir enlace».</p>
+        <a class="store" id="safari" href="x-safari-https://gabolunn.github.io/tinta-manga-web/"><b data-t="safari">O prueba: abrir en Safari</b><span aria-hidden="true">›</span></a>
+      </div>
       <a class="store main" id="ios" href="https://apps.apple.com/app/id6820818664"><b data-t="ios">Descargar en App Store</b><span aria-hidden="true">›</span></a>
       <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.tintamanga.app"><b data-t="android">Descargar en Google Play</b><span aria-hidden="true">›</span></a>
     </div>
@@ -105,9 +125,9 @@
 <script>
 (() => {
   const T = {
-    es: { title: 'Tu manga, manhwa y manhua en una sola app.', lead: 'Busca en varias fuentes a la vez, lee en vertical o página a página y retoma justo donde quedaste.', ios: 'Descargar en App Store', android: 'Descargar en Google Play', price: 'Descarga gratis. Tiene anuncios y Premium opcional.', whatTitle: 'Qué hace', f1: 'Junta los capítulos de varias fuentes en una sola ficha.', f2: 'Recuerda el capítulo y la página donde quedaste, también en otro teléfono si inicias sesión.', f3: 'Lector vertical para manhwa y página a página para manga, con filtro cálido para la noche.', f4: 'Te avisa cuando sale el capítulo nuevo de tu serie. Con Premium, de todas tus series.', f5: 'Comunidad: reseñas, comentarios y clubes de lectura.', f6: 'App en español, inglés y portugués. Para Android y iPhone.', shotsTitle: 'Así se ve', source: 'La app no aloja el contenido: lo muestra desde fuentes de terceros. El catálogo cambia según el idioma y el dispositivo.', privacy: 'Privacidad', terms: 'Términos', delete: 'Eliminar cuenta', removal: 'Retiro de contenido', contact: 'Contacto', support: 'Apoyar en Ko-fi', pages: ['privacy.html', 'terminos.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
-    pt: { title: 'Seu mangá, manhwa e manhua em um só app.', lead: 'Busque em várias fontes ao mesmo tempo, leia na vertical ou página por página e continue de onde parou.', ios: 'Baixar na App Store', android: 'Baixar no Google Play', price: 'Download grátis. Tem anúncios e Premium opcional.', whatTitle: 'O que faz', f1: 'Junta os capítulos de várias fontes em uma só ficha.', f2: 'Lembra o capítulo e a página em que você parou, também em outro celular se você entrar na sua conta.', f3: 'Leitor vertical para manhwa e página por página para mangá, com filtro quente para a noite.', f4: 'Avisa quando sai o capítulo novo da sua série. Com Premium, de todas as suas séries.', f5: 'Comunidade: resenhas, comentários e clubes de leitura.', f6: 'App em português, espanhol e inglês. Para Android e iPhone.', shotsTitle: 'Veja como é', source: 'O app não hospeda o conteúdo: mostra conteúdo de fontes de terceiros. O catálogo muda conforme o idioma e o aparelho.', privacy: 'Privacidade', terms: 'Termos', delete: 'Excluir conta', removal: 'Remoção de conteúdo', contact: 'Contato', support: 'Apoiar no Ko-fi', pages: ['privacidade-pt.html', 'termos-pt.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
-    en: { title: 'Your manga, manhwa and manhua in one app.', lead: 'Search several sources at once, scroll down or turn the pages, and pick up right where you left off.', ios: 'Download on the App Store', android: 'Get it on Google Play', price: 'Free to download. Has ads and optional Premium.', whatTitle: 'What it does', f1: 'Brings chapters from several sources into one list.', f2: 'Remembers your chapter and page, even on another phone when you sign in.', f3: 'Vertical reader for manhwa, page by page for manga, with a warm filter for night reading.', f4: 'Alerts you when your series gets a new chapter. With Premium, all your series.', f5: 'Community: reviews, comments and reading clubs.', f6: 'App in English, Spanish and Portuguese. For Android and iPhone.', shotsTitle: 'A look inside', source: 'The app hosts no content: it displays content from third-party sources. The catalog varies by language and device.', privacy: 'Privacy', terms: 'Terms', delete: 'Delete account', removal: 'Content removal', contact: 'Contact', support: 'Support on Ko-fi', pages: ['privacy-en.html', 'terms-en.html', 'eliminar-cuenta.html#en', 'retiro-de-contenido.html#en'] }
+    es: { title: 'Tu manga, manhwa y manhua en una sola app.', lead: 'Busca en varias fuentes a la vez, lee en vertical o página a página y retoma justo donde quedaste.', ios: 'Descargar en App Store', android: 'Descargar en Google Play', price: 'Descarga gratis. Tiene anuncios y Premium opcional.', whatTitle: 'Qué hace', f1: 'Junta los capítulos de varias fuentes en una sola ficha.', f2: 'Recuerda el capítulo y la página donde quedaste, también en otro teléfono si inicias sesión.', f3: 'Lector vertical para manhwa y página a página para manga, con filtro cálido para la noche.', f4: 'Te avisa cuando sale el capítulo nuevo de tu serie. Con Premium, de todas tus series.', f5: 'Comunidad: reseñas, comentarios y clubes de lectura.', f6: 'App en español, inglés y portugués. Para Android y iPhone.', shotsTitle: 'Así se ve', source: 'La app no aloja el contenido: lo muestra desde fuentes de terceros. El catálogo cambia según el idioma y el dispositivo.', privacy: 'Privacidad', terms: 'Términos', delete: 'Eliminar cuenta', removal: 'Retiro de contenido', contact: 'Contacto', support: 'Apoyar en Ko-fi', inappTitle: 'El navegador de {app} no deja abrir la App Store.', inapp1: 'Toca ⋯ arriba a la derecha.', inapp2: 'Elige «Abrir en el navegador».', inapp3: 'Ahí toca «Descargar en App Store».', inapp4: 'O mantén presionado el botón rojo y elige «Abrir enlace».', safari: 'O prueba: abrir en Safari', pages: ['privacy.html', 'terminos.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
+    pt: { title: 'Seu mangá, manhwa e manhua em um só app.', lead: 'Busque em várias fontes ao mesmo tempo, leia na vertical ou página por página e continue de onde parou.', ios: 'Baixar na App Store', android: 'Baixar no Google Play', price: 'Download grátis. Tem anúncios e Premium opcional.', whatTitle: 'O que faz', f1: 'Junta os capítulos de várias fontes em uma só ficha.', f2: 'Lembra o capítulo e a página em que você parou, também em outro celular se você entrar na sua conta.', f3: 'Leitor vertical para manhwa e página por página para mangá, com filtro quente para a noite.', f4: 'Avisa quando sai o capítulo novo da sua série. Com Premium, de todas as suas séries.', f5: 'Comunidade: resenhas, comentários e clubes de leitura.', f6: 'App em português, espanhol e inglês. Para Android e iPhone.', shotsTitle: 'Veja como é', source: 'O app não hospeda o conteúdo: mostra conteúdo de fontes de terceiros. O catálogo muda conforme o idioma e o aparelho.', privacy: 'Privacidade', terms: 'Termos', delete: 'Excluir conta', removal: 'Remoção de conteúdo', contact: 'Contato', support: 'Apoiar no Ko-fi', inappTitle: 'O navegador do {app} não deixa abrir a App Store.', inapp1: 'Toque em ⋯ no canto superior direito.', inapp2: 'Escolha «Abrir no navegador».', inapp3: 'Lá, toque em «Baixar na App Store».', inapp4: 'Ou mantenha pressionado o botão vermelho e escolha «Abrir link».', safari: 'Ou tente: abrir no Safari', pages: ['privacidade-pt.html', 'termos-pt.html', 'eliminar-cuenta.html', 'retiro-de-contenido.html'] },
+    en: { title: 'Your manga, manhwa and manhua in one app.', lead: 'Search several sources at once, scroll down or turn the pages, and pick up right where you left off.', ios: 'Download on the App Store', android: 'Get it on Google Play', price: 'Free to download. Has ads and optional Premium.', whatTitle: 'What it does', f1: 'Brings chapters from several sources into one list.', f2: 'Remembers your chapter and page, even on another phone when you sign in.', f3: 'Vertical reader for manhwa, page by page for manga, with a warm filter for night reading.', f4: 'Alerts you when your series gets a new chapter. With Premium, all your series.', f5: 'Community: reviews, comments and reading clubs.', f6: 'App in English, Spanish and Portuguese. For Android and iPhone.', shotsTitle: 'A look inside', source: 'The app hosts no content: it displays content from third-party sources. The catalog varies by language and device.', privacy: 'Privacy', terms: 'Terms', delete: 'Delete account', removal: 'Content removal', contact: 'Contact', support: 'Support on Ko-fi', inappTitle: '{app}’s browser won’t open the App Store.', inapp1: 'Tap ⋯ in the top right corner.', inapp2: 'Choose «Open in browser».', inapp3: 'Then tap «Download on the App Store».', inapp4: 'Or press and hold the red button and choose «Open Link».', safari: 'Or try: open in Safari', pages: ['privacy-en.html', 'terms-en.html', 'eliminar-cuenta.html#en', 'retiro-de-contenido.html#en'] }
   }
   const query = new URLSearchParams(location.search)
   // Solo letras, números y guiones: viaja a la tienda como nombre de campaña.
@@ -115,11 +135,36 @@
   const wanted = [query.get('lang'), ...(navigator.languages || [navigator.language])]
     .map((l) => String(l || '').slice(0, 2).toLowerCase()).find((l) => Object.hasOwn(T, l)) || 'es'
 
+  // Dentro de TikTok, Instagram o Facebook en iPhone, apps.apple.com redirige a itms-appss://
+  // y esos navegadores bloquean ese salto (con toque o por código). La salida que siempre
+  // funciona es ⋯ › «Abrir en el navegador»; x-safari-https:// abre Safari en iOS 17+ si la app lo deja.
+  const ua = navigator.userAgent
+  const iphone = /iPhone|iPad|iPod/i.test(ua)
+  const inApp = /TikTok|musical_ly|Bytedance/i.test(ua) ? 'TikTok' : /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook' : ''
+  const guide = document.getElementById('inapp')
+  if (iphone && inApp) {
+    document.getElementById('safari').href = `x-safari-https://gabolunn.github.io/tinta-manga-web/?${new URLSearchParams({ c: campaign })}`
+    const hint = () => {
+      guide.hidden = false
+      guide.classList.remove('flash'); void guide.offsetWidth; guide.classList.add('flash')
+      guide.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+    // TikTok bloquea siempre el toque (7 dic: probado por el dueño): la guía sale de entrada y el
+    // toque la resalta en vez de dejar una página en blanco. Mantener presionado › «Abrir enlace» sigue
+    // funcionando porque el enlace conserva su dirección. En Instagram y Facebook se intenta primero.
+    if (inApp === 'TikTok') guide.hidden = false
+    document.getElementById('ios').addEventListener('click', (e) => {
+      if (inApp === 'TikTok') { e.preventDefault(); hint(); return }
+      setTimeout(() => { if (document.visibilityState === 'visible') hint() }, 900)
+    })
+  }
+
   function show(lang) {
     document.documentElement.lang = lang
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[lang][el.dataset.t] })
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)))
-    document.getElementById('android').href = `https://play.google.com/store/apps/details?${new URLSearchParams({ id: 'com.tintamanga.app', hl: lang, referrer: `utm_source=web&utm_medium=landing&utm_campaign=${campaign}-${lang}` })}`
+    document.getElementById('inapp-title').textContent = T[lang].inappTitle.replace('{app}', inApp || 'TikTok')
+    document.getElementById('android').href = `https://play.google.com/store/apps/details?${new URLSearchParams({ id: 'com.tintamanga.app', hl: lang, referrer: `utm_source=${campaign.startsWith('meta') ? 'meta' : 'web'}&utm_medium=landing&utm_campaign=${campaign}-${lang}` })}`
     ;['privacy', 'terms', 'delete', 'removal'].forEach((id, i) => { document.getElementById(id).href = T[lang].pages[i] })
   }
 
